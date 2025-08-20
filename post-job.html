@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Post a New Job</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #0d0221;
+            --secondary: #0f084b;
+            --accent: #26408b;
+            --light: #a6cfd5;
+            --highlight: #c2e7d9;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f5f7fa;
+            color: var(--primary);
+            margin: 0;
+            padding: 2rem;
+        }
+        
+        .form-container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+        }
+        
+        .form-header {
+            background: linear-gradient(135deg, var(--secondary), var(--accent));
+            color: white;
+            padding: 1.5rem;
+            text-align: center;
+        }
+        
+        .form-header h1 {
+            margin: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+        
+        .form-body {
+            padding: 2rem;
+        }
+        
+        .form-section {
+            margin-bottom: 2rem;
+            padding-bottom: 1.5rem;
+            border-bottom: 1px solid #e2e8f0;
+        }
+        
+        .section-header {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: var(--accent);
+            margin-bottom: 1.5rem;
+        }
+        
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+        
+        .form-group {
+            position: relative;
+        }
+        
+        .form-group i {
+            position: absolute;
+            left: 12px;
+            top: 38px;
+            color: var(--accent);
+        }
+        
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: var(--secondary);
+        }
+        
+        label.required::after {
+            content: " *";
+            color: #e63946;
+        }
+        
+        input, select, textarea {
+            width: 89%;
+            padding: 10px 10px 10px 35px;
+            border: 2px solid var(--light);
+            border-radius: 6px;
+            font-size: 1rem;
+            transition: all 0.3s;
+        }
+        
+        textarea {
+            min-height: 120px;
+            padding-left: 15px;
+        }
+        
+        select {
+            appearance: none;
+            background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2326408b' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6 9 12 15 18 9'%3e%3c/polyline%3e%3c/svg%3e");
+            background-repeat: no-repeat;
+            background-position: right 10px center;
+            background-size: 15px;
+        }
+        
+        .submit-btn {
+            background: linear-gradient(to right, var(--accent), var(--secondary));
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 6px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin: 0 auto;
+        }
+        
+        .submit-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(38, 64, 139, 0.3);
+        }
+        
+        @media (max-width: 768px) {
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="form-container">
+        <div class="form-header">
+            <h1><i class="fas fa-briefcase"></i> Post a New Job</h1>
+        </div>
+        
+        <div class="form-body">
+            <form action="process_job.php" method="POST">
+                <!-- Job Details Section -->
+                <div class="form-section">
+                    <div class="section-header">
+                        <i class="fas fa-file-alt"></i>
+                        <h2>Job Details</h2>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="title" class="required">Job Title</label>
+                            <i class="fas fa-heading"></i>
+                            <input type="text" id="title" name="title" required placeholder="Senior Software Engineer">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="location" class="required">Location</label>
+                            <i class="fas fa-map-marker-alt"></i>
+                            <input type="text" id="location" name="location" required placeholder="Bengaluru">
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="description" class="required">Job Description</label>
+                        <textarea id="description" name="description" required placeholder="Describe responsibilities and expectations"></textarea>
+                    </div>
+                </div>
+                
+                <!-- Employment Details -->
+                <div class="form-section">
+                    <div class="section-header">
+                        <i class="fas fa-clipboard-list"></i>
+                        <h2>Employment Details</h2>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="job_type" class="required">Job Type</label>
+                            <i class="fas fa-user-tie"></i>
+                            <select id="job_type" name="job_type" required>
+                                <option value="">Select job type</option>
+                                <option value="Full-time">Full-time</option>
+                                <option value="Part-time">Part-time</option>
+                                <option value="Contract">Contract</option>
+                                <option value="Internship">Internship</option>
+                                <option value="Remote">Remote</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="salary">Salary Range</label>
+                            <i class="fas fa-money-bill-wave"></i>
+                            <input type="text" id="salary" name="salary" placeholder="e.g., ₹10,00,000" autocomplete="off">
+
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Requirements -->
+                <div class="form-section">
+                    <div class="section-header">
+                        <i class="fas fa-tasks"></i>
+                        <h2>Requirements</h2>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="requirements" class="required">Skills & Qualifications</label>
+                        <textarea id="requirements" name="requirements" required placeholder="List required skills and experience"></textarea>
+                    </div>
+                </div>
+                
+                <!-- Company Information -->
+                <div class="form-section">
+                    <div class="section-header">
+                        <i class="fas fa-building"></i>
+                        <h2>Company Information</h2>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="company" class="required">Company Name</label>
+                            <i class="fas fa-landmark"></i>
+                            <input type="text" id="company" name="company" required placeholder="MNC">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="email" class="required">Contact Email</label>
+                            <i class="fas fa-envelope"></i>
+                            <input type="email" id="email" name="email" required placeholder="hr@mnc.com">
+                        </div>
+                    </div>
+                </div>
+                
+                <div style="text-align: center; margin-top: 2rem;">
+                    <button type="submit" class="submit-btn">
+                        <i class="fas fa-paper-plane"></i> Post Job
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+    <script>
+    document.getElementById('salary').addEventListener('input', function(e) {
+        let value = this.value.replace(/[^0-9]/g, ''); // Remove non-digits
+        if (value) {
+          // Format number with commas (Indian system)
+          value = Number(value).toLocaleString('en-IN');
+          this.value = '₹' + value;
+        } else {
+          this.value = '';
+        }
+      });
+    </script>      
+</body>
+</html>
